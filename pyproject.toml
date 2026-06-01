@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "warden-govern"
+version = "0.1.0"
+description = "Govern the deliverables of long-horizon agent tasks: write a contract, verify it, gate acceptance, govern the loop."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Warden contributors" }]
+keywords = ["agents", "llm", "governance", "verification", "deliverables", "contract", "ci"]
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/zhenthebuilder/warden"
+Repository = "https://github.com/zhenthebuilder/warden"
+
+[project.scripts]
+warden = "warden.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/warden"]

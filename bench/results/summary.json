@@ -1,0 +1,55 @@
+{
+  "arms": {
+    "baseline": {
+      "n": 164,
+      "pass@1": 0.9817,
+      "pass@1_ci95": [
+        0.9476,
+        0.9938
+      ],
+      "n_passed": 161,
+      "ship_rate": 1.0,
+      "n_shipped": 164,
+      "false_completion_rate_overall": 0.0183,
+      "false_completion_rate_shipped": 0.0183,
+      "n_false_completions": 3,
+      "mean_calls": 1.0,
+      "mean_iterations": 0.0,
+      "total_cost_usd": 3.1212,
+      "mean_cost_usd": 0.01903
+    },
+    "warden": {
+      "n": 164,
+      "pass@1": 0.9756,
+      "pass@1_ci95": [
+        0.939,
+        0.9905
+      ],
+      "n_passed": 160,
+      "ship_rate": 0.9939,
+      "n_shipped": 163,
+      "false_completion_rate_overall": 0.0183,
+      "false_completion_rate_shipped": 0.0184,
+      "n_false_completions": 3,
+      "mean_calls": 1.018,
+      "mean_iterations": 1.018,
+      "total_cost_usd": 2.4576,
+      "mean_cost_usd": 0.01499
+    }
+  },
+  "paired": {
+    "n_common": 164,
+    "both_correct": 159,
+    "neither_correct": 2,
+    "baseline_only_correct": 2,
+    "warden_only_correct": 1,
+    "pass@1_delta": -0.0061,
+    "mcnemar_b": 2,
+    "mcnemar_c": 1,
+    "mcnemar_p_exact": 1.0,
+    "false_completion_baseline": 3,
+    "false_completion_warden": 3,
+    "false_completion_reduction_abs": 0,
+    "false_completion_reduction_rel": 0.0
+  }
+}

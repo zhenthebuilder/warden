@@ -1,0 +1,13 @@
+{
+  "model": "claude-haiku-4-5-20251001",
+  "n_tasks": 164,
+  "arms": [
+    "baseline",
+    "warden"
+  ],
+  "max_iters": 3,
+  "workers": 12,
+  "strip_examples": false,
+  "dataset_sha256_file": "/private/tmp/long-horizon-research/govern-deliverables-claude-opus-4-8-20260601T164815Z/warden/bench/data/HumanEval.jsonl",
+  "wall_s": 348.2
+}

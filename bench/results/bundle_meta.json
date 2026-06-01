@@ -1,0 +1,13 @@
+{
+  "model": "claude-haiku-4-5-20251001",
+  "k": 8,
+  "n_bundles": 60,
+  "reps": 3,
+  "seed": 7,
+  "arms": [
+    "baseline",
+    "warden"
+  ],
+  "max_iters": 3,
+  "wall_s": 571.7
+}
