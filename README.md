@@ -81,15 +81,18 @@ Let Warden drive any agent (anything that reads a prompt and edits files) until
 the contract passes:
 
 ```bash
-warden run -c contract.yaml \
-  --task "Implement the /healthz endpoint and add a test for it." \
-  --max-iters 3
-# defaults to the local `claude` CLI; swap any agent with --agent '<cmd>'
+# the agent must be able to write files in the deliverable dir (-d).
+warden run -c contract.yaml -d . --max-iters 3 \
+  --agent 'claude -p --permission-mode bypassPermissions --output-format json --model claude-haiku-4-5-20251001' \
+  --agent-json \
+  --task "Implement the /healthz endpoint and add a test for it."
+# swap in ANY agent with --agent '<cmd>' (a prompt is piped on stdin, or use {prompt}).
 ```
 
-On each rejection Warden appends the failing checks' evidence to the prompt and
-re-invokes the agent. Nothing is reported as "accepted" unless the contract
-verifies.
+On each rejection Warden appends the failing checks' evidence **and the agent's
+previous deliverable** to the prompt and re-invokes the agent, so a stateless
+backend revises rather than regenerates. Nothing is reported as "accepted"
+unless the contract verifies.
 
 ## Built-in check types
 

@@ -69,10 +69,11 @@ def cmd_verify(args) -> int:
 def cmd_run(args) -> int:
     contract = load_contract(args.contract)
     if args.agent:
-        agent = ShellAgent(args.agent, json_result=args.agent_json, timeout=args.agent_timeout)
+        agent = ShellAgent(args.agent, json_result=args.agent_json,
+                           timeout=args.agent_timeout, cwd=args.dir)
     else:
         agent = ShellAgent.claude(args.model or "claude-haiku-4-5-20251001",
-                                  timeout=args.agent_timeout)
+                                  timeout=args.agent_timeout, cwd=args.dir)
     backend = ShellAgent.claude(args.model) if args.model else None
     task = args.task
     if args.task_file:

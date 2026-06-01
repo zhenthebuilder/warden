@@ -28,20 +28,25 @@ class AgentResult:
 
 
 class ShellAgent:
-    def __init__(self, command: str, json_result: bool = False, timeout: int = 240):
+    def __init__(self, command: str, json_result: bool = False, timeout: int = 240,
+                 cwd: Optional[str] = None):
         """command: shell template. If it contains '{prompt}', the prompt is
         substituted (shell-quoted); otherwise the prompt is sent on stdin.
         json_result: if true, parse stdout as JSON and read the 'result' and
         'total_cost_usd' fields (the shape emitted by `claude --output-format json`).
+        cwd: working directory the agent runs in (so a file-writing agent acts on
+        the deliverable directory).
         """
         self.command = command
         self.json_result = json_result
         self.timeout = timeout
+        self.cwd = cwd
 
     @classmethod
-    def claude(cls, model: str = "claude-haiku-4-5-20251001", timeout: int = 240) -> "ShellAgent":
+    def claude(cls, model: str = "claude-haiku-4-5-20251001", timeout: int = 240,
+               cwd: Optional[str] = None) -> "ShellAgent":
         cmd = f"claude -p --output-format json --model {shlex.quote(model)}"
-        return cls(command=cmd, json_result=True, timeout=timeout)
+        return cls(command=cmd, json_result=True, timeout=timeout, cwd=cwd)
 
     def complete(self, prompt: str) -> str:
         return self.run(prompt).text
@@ -53,6 +58,7 @@ class ShellAgent:
             proc = subprocess.run(
                 cmd, shell=True, input=prompt if use_stdin else None,
                 capture_output=True, text=True, timeout=self.timeout,
+                cwd=self.cwd,
             )
         except subprocess.TimeoutExpired:
             return AgentResult(text="", ok=False, error=f"agent timed out after {self.timeout}s")
